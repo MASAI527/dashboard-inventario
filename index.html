@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventario - Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Tabs sin JS -->
+  <input class="sr-only" type="radio" name="tab" id="t1" checked>
+  <input class="sr-only" type="radio" name="tab" id="t2">
+  <input class="sr-only" type="radio" name="tab" id="t3">
+  <input class="sr-only" type="radio" name="tab" id="t4">
+
+  <div class="layout">
+    <aside class="sidebar" role="navigation" aria-label="Menú lateral">
+      <div class="logo">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="logoText">Inventario</span>
+      </div>
+
+      <nav class="nav" aria-label="Secciones">
+        <label class="navItem" for="t1" role="button" tabindex="0">
+          <span aria-hidden="true">🏠</span> <span>Resumen</span>
+        </label>
+        <label class="navItem" for="t2" role="button" tabindex="0">
+          <span aria-hidden="true">📦</span> <span>Productos</span>
+        </label>
+        <label class="navItem" for="t3" role="button" tabindex="0">
+          <span aria-hidden="true">🔁</span> <span>Movimientos</span>
+        </label>
+        <label class="navItem" for="t4" role="button" tabindex="0">
+          <span aria-hidden="true">⚠️</span> <span>Alertas</span>
+        </label>
+      </nav>
+
+      <div class="user">
+        <div class="avatar" aria-hidden="true">K</div>
+        <div>
+          <p class="userName">Kevin</p>
+          <p class="userRole">Administrador</p>
+        </div>
+      </div>
+    </aside>
+
+    <header class="header">
+      <div class="headerLeft">
+        <h1 class="h1">Dashboard de Inventario</h1>
+        <p class="subtitle">Vista rápida del estado general</p>
+      </div>
+
+      <form class="search" role="search" aria-label="Buscar productos">
+        <label class="sr-only" for="q">Buscar</label>
+        <input id="q" type="search" placeholder="Buscar SKU o producto…" />
+        <button class="btn" type="submit" aria-label="Buscar">Buscar</button>
+      </form>
+    </header>
+
+    <main class="main" role="main" aria-label="Contenido principal">
+      <!-- RESUMEN -->
+      <section class="panel tab tab1" aria-label="Resumen">
+        <h2 class="h2">Resumen</h2>
+
+        <div class="kpis">
+          <article class="kpi" tabindex="0">
+            <p class="kpiLabel">Productos</p>
+            <p class="kpiValue">1,284</p>
+          </article>
+          <article class="kpi" tabindex="0">
+            <p class="kpiLabel">Stock bajo</p>
+            <p class="kpiValue">18</p>
+          </article>
+          <article class="kpi" tabindex="0">
+            <p class="kpiLabel">Entradas hoy</p>
+            <p class="kpiValue">76</p>
+          </article>
+        </div>
+
+        <div class="mini">
+          <p class="miniTitle">Stock por categoría (simple)</p>
+
+          <div class="barRow" role="img" aria-label="Barras por categoría">
+            <span class="barName">EPP</span>
+            <div class="barTrack"><div class="barFill" style="width: 52%"></div></div>
+            <span class="barPct">52%</span>
+          </div>
+
+          <div class="barRow">
+            <span class="barName">Insumos</span>
+            <div class="barTrack"><div class="barFill" style="width: 21%"></div></div>
+            <span class="barPct">21%</span>
+          </div>
+
+          <div class="barRow">
+            <span class="barName">Bioseg.</span>
+            <div class="barTrack"><div class="barFill" style="width: 17%"></div></div>
+            <span class="barPct">17%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTOS -->
+      <section class="panel tab tab2" aria-label="Productos">
+        <div class="panelHead">
+          <h2 class="h2">Productos</h2>
+          <button class="btn btnGhost" type="button" aria-label="Nuevo producto">+ Nuevo</button>
+        </div>
+
+        <div class="tableWrap" role="region" aria-label="Tabla desplazable">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Producto</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Actualización</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr tabindex="0">
+                <td>INV-001</td>
+                <td>Guantes nitrilo</td>
+                <td>EPP</td>
+                <td class="num">22</td>
+                <td><span class="badge ok">OK</span></td>
+                <td>12 Dic 2025</td>
+              </tr>
+              <tr tabindex="0">
+                <td>INV-014</td>
+                <td>Alcohol 70%</td>
+                <td>Insumos</td>
+                <td class="num">9</td>
+                <td><span class="badge warn">Bajo</span></td>
+                <td>12 Dic 2025</td>
+              </tr>
+              <tr tabindex="0">
+                <td>INV-033</td>
+                <td>Mascarilla N95</td>
+                <td>EPP</td>
+                <td class="num">6</td>
+                <td><span class="badge danger">Crítico</span></td>
+                <td>11 Dic 2025</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MOVIMIENTOS -->
+      <section class="panel tab tab3" aria-label="Movimientos">
+        <h2 class="h2">Movimientos</h2>
+
+        <ul class="list">
+          <li tabindex="0"><strong>Entrada</strong> · INV-102 · +15 · 12 Dic 2025</li>
+          <li tabindex="0"><strong>Salida</strong> · INV-014 · -3 · 12 Dic 2025</li>
+          <li tabindex="0"><strong>Salida</strong> · INV-033 · -2 · 11 Dic 2025</li>
+        </ul>
+      </section>
+
+      <!-- ALERTAS -->
+      <section class="panel tab tab4" aria-label="Alertas">
+        <h2 class="h2">Alertas</h2>
+
+        <div class="alerts">
+          <div class="alert" tabindex="0">
+            <strong>Crítico:</strong> Mascarilla N95 (INV-033) por debajo del mínimo.
+          </div>
+          <div class="alert" tabindex="0">
+            <strong>Atención:</strong> Alcohol 70% (INV-014) con stock bajo.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      © 2025 · Dashboard Inventario · Kevin
+    </footer>
+  </div>
+</body>
+</html>
+
